@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>採用分析システム 操作マニュアル</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-light: #e8f0fe;
+      --success: #1e8e3e;
+      --success-light: #e6f4ea;
+      --warning: #f29900;
+      --warning-light: #fef7e0;
+      --danger: #d93025;
+      --danger-light: #fce8e6;
+      --gray: #5f6368;
+      --gray-light: #f8f9fa;
+      --border: #dadce0;
+      --text: #202124;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .header {
+      background: var(--primary);
+      color: #fff;
+      padding: 32px 40px;
+    }
+    .header h1 { font-size: 24px; font-weight: 600; margin-bottom: 6px; }
+    .header p { opacity: .85; font-size: 14px; }
+
+    .toc {
+      background: var(--gray-light);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 40px;
+    }
+    .toc h2 { font-size: 13px; color: var(--gray); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+    .toc ol { padding-left: 18px; }
+    .toc li { margin: 4px 0; }
+    .toc a { color: var(--primary); text-decoration: none; font-size: 14px; }
+    .toc a:hover { text-decoration: underline; }
+
+    .content { max-width: 860px; margin: 0 auto; padding: 40px; }
+
+    section { margin-bottom: 60px; }
+    section h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+      margin-bottom: 20px;
+      padding-top: 4px;
+    }
+    section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 28px 0 10px;
+      color: var(--text);
+    }
+    section h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 20px 0 8px;
+      color: var(--gray);
+    }
+    p { margin-bottom: 12px; }
+
+    .steps { list-style: none; }
+    .steps li {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+      align-items: flex-start;
+    }
+    .step-num {
+      min-width: 30px;
+      height: 30px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-body { flex: 1; }
+    .step-body strong { display: block; margin-bottom: 4px; }
+
+    .callout {
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+    }
+    .callout-icon { font-size: 18px; flex-shrink: 0; line-height: 1.5; }
+    .callout.info    { background: var(--primary-light); border: 1px solid #c5d9f9; }
+    .callout.success { background: var(--success-light); border: 1px solid #b7dfbf; }
+    .callout.warning { background: var(--warning-light); border: 1px solid #fcd283; }
+    .callout.danger  { background: var(--danger-light);  border: 1px solid #f5c6c4; }
+
+    code {
+      background: #f1f3f4;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      color: #c62828;
+    }
+    .code-block {
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      margin: 12px 0;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+
+    .menu-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .menu-item {
+      display: inline-block;
+      background: var(--gray-light);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 12px 0;
+    }
+    th {
+      background: var(--gray-light);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #fafafa; }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 16px 0;
+    }
+    .flow-box {
+      background: var(--primary-light);
+      border: 1px solid #c5d9f9;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .flow-arrow { color: var(--gray); font-size: 18px; }
+
+    .menu-tree {
+      background: var(--gray-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 14px;
+      line-height: 2;
+      margin: 16px 0;
+    }
+    .menu-tree .indent { padding-left: 24px; color: var(--gray); }
+    .menu-tree .sep { border-top: 1px solid var(--border); margin: 4px 0; }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+    [id] { scroll-margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 採用分析システム　操作マニュアル</h1>
+  <p>Indeed / Wantedly / RDS / OfferBox データの集計・AI分析・スライド生成</p>
+</div>
+
+<div class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#overview">システムの概要とメニュー一覧</a></li>
+    <li><a href="#initial-setup">初回設定（最初に1回だけ行う）</a></li>
+    <li><a href="#import">② データの取込</a></li>
+    <li><a href="#dashboard">③④ 集計・ダッシュボード生成</a></li>
+    <li><a href="#company-sheet">⑤ 企業別シート新規作成</a></li>
+    <li><a href="#weekly">⑦ 週次分析（AI分析・シート出力・Slack通知）</a></li>
+    <li><a href="#slides">⑧ 月次スライド生成</a></li>
+    <li><a href="#settings">設定メニュー（自動実行・SUCCESS_LOG）</a></li>
+    <li><a href="#trouble">よくあるエラーと対処</a></li>
+  </ol>
+</div>
+
+<div class="content">
+
+  <!-- 1. 概要 -->
+  <section id="overview">
+    <h2>1. システムの概要とメニュー一覧</h2>
+    <p>このスプレッドシートは、採用媒体のデータを貼り付けるだけで、集計・AI分析・レポート作成・Slack通知まで自動で行うシステムです。すべての操作はメニューバーの <span class="menu-badge">📊 採用分析</span> から行います。</p>
+
+    <div class="callout info">
+      <span class="callout-icon">ℹ️</span>
+      <div>ブラウザは必ず <strong>Google Chrome</strong> を使用してください。Microsoft Edge では一部機能が正常に動作しません。</div>
+    </div>
+
+    <h3>メニュー構成</h3>
+    <div class="menu-tree">
+      📊 採用分析<br>
+      　① 初期セットアップ（全体）<br>
+      <div class="sep"></div>
+      　② 取込：IMPORT_QUEUE → FACT<br>
+      　③ 集計：REPORT_HELPER 再生成<br>
+      <div class="sep"></div>
+      　④ ダッシュボード生成<br>
+      　④' ダッシュボード生成（会社・月｜手動入力）<br>
+      <div class="sep"></div>
+      　⑤ 企業別シート新規作成<br>
+      <div class="sep"></div>
+      　⑥ REPORTテンプレ再生成（復旧用）<br>
+      <div class="sep"></div>
+      　⑦ 週次分析（フル実行）<br>
+      　⑦ 個別実行 ▶<br>
+      <div class="indent">Phase1: 変化率分析 / Phase2: AI分析 / Phase3: シート出力 / Slack: 週次通知</div>
+      <div class="sep"></div>
+      　⑧ 月次スライド生成<br>
+      　⑧' 月次スライド生成（会社・月｜手動入力）<br>
+      <div class="sep"></div>
+      　設定 ▶<br>
+      <div class="indent">SUCCESS_LOG シート作成 / 週次トリガー設定 / デイリートリガー設定 / トリガー一覧確認 / 全トリガー削除</div>
+    </div>
+
+    <h3>機能と実行タイミングの一覧</h3>
+    <table>
+      <tr><th>機能</th><th>内容</th><th>タイミング</th></tr>
+      <tr><td>データ取込</td><td>4媒体のCSVをFACTデータに蓄積</td><td>都度（手動）</td></tr>
+      <tr><td>ダッシュボード生成</td><td>会社別・月別の採用状況サマリー作成</td><td>月次（手動）</td></tr>
+      <tr><td>週次分析</td><td>変化率分析 → AI改善案生成 → シート出力 → Slack通知</td><td>毎週月曜9時（自動）</td></tr>
+      <tr><td>月次スライド生成</td><td>クライアント向けプレゼン資料と原稿を自動生成</td><td>月次（手動）</td></tr>
+      <tr><td>デイリーアラート</td><td>ToDo期限切れ・本日期限をSlackに通知</td><td>毎日9時（自動）</td></tr>
+    </table>
+  </section>
+
+  <!-- 2. 初回設定 -->
+  <section id="initial-setup">
+    <h2>2. 初回設定（最初に1回だけ行う）</h2>
+    <p>システムを使い始める前に、<strong>Claude APIキー</strong>と<strong>スライド保存先フォルダのID</strong>を設定します。この作業は最初の1回だけ必要です。</p>
+
+    <h3>2-1. Claude APIキーを取得する</h3>
+    <p>Claude APIはAIによる改善案生成・月次スライド作成に使用します。利用した分だけ料金が発生する従量課金制です（5社規模で月500〜800円程度の目安）。</p>
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Anthropicのサイトにアクセスする</strong>
+          ブラウザで <code>console.anthropic.com</code> を開きます。アカウントがなければ新規登録してください。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>支払い情報を登録してクレジットを購入する</strong>
+          「Billing」メニューからクレジットカードを登録し、クレジットを購入します（最低 $5 程度から）。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>APIキーを発行する</strong>
+          「API Keys」メニュー →「Create Key」でキーを作成します。表示される <code>sk-ant-api03-...</code> という文字列をコピーしてください。<br>
+          <strong>この画面を閉じると二度と表示されません。必ずメモしてください。</strong>
+        </div>
+      </li>
+    </ol>
+
+    <h3>2-2. スライド保存先フォルダのIDを取得する</h3>
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Google ドライブで保存先フォルダを開く</strong>
+          月次スライドを保存したいフォルダを開きます（新規作成でも構いません）。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>URLからフォルダIDをコピーする</strong>
+          ブラウザのアドレスバーに表示されているURLの末尾部分がフォルダIDです。
+          <div class="code-block">https://drive.google.com/drive/folders/<strong>1ABCDxxxxxxxxxxxxxxx</strong></div>
+          太字部分（<code>1ABCDxxxxxxxxxxxxxxx</code> のような文字列）をコピーします。
+        </div>
+      </li>
+    </ol>
+
+    <h3>2-3. GASエディタに設定を入力する</h3>
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>GASエディタを開く</strong>
+          スプレッドシートのメニューから「拡張機能」→「Apps Script」をクリックします。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>スクリプトプロパティを開く</strong>
+          GASエディタ左側の ⚙️（歯車アイコン）→「スクリプトのプロパティ」→「スクリプトプロパティを追加」をクリックします。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>以下の2つを登録する</strong>
+          <table>
+            <tr><th>プロパティ名</th><th>値</th></tr>
+            <tr><td><code>CLAUDE_API_KEY</code></td><td>2-1 でコピーした <code>sk-ant-api03-...</code></td></tr>
+            <tr><td><code>SLIDE_ROOT_FOLDER_ID</code></td><td>2-2 でコピーしたフォルダID</td></tr>
+          </table>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>「スクリプトのプロパティを保存」をクリックして完了</strong>
+        </div>
+      </li>
+    </ol>
+
+    <h3>2-4. 初期セットアップを実行する</h3>
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-body">
+          スプレッドシートに戻り、メニュー <span class="menu-badge">📊 採用分析</span> →「① 初期セットアップ（全体）」をクリックします。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-body">
+          Googleアカウントの権限承認ダイアログが表示されたら「許可」をクリックします（初回のみ）。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-body">
+          「✅ 初期セットアップが完了しました！」と表示されれば完了です。
+        </div>
+      </li>
+    </ol>
+
+    <div class="callout success">
+      <span class="callout-icon">✅</span>
+      <div>初回設定はこれで完了です。次回からこの手順は不要です。</div>
+    </div>
+  </section>
+
+  <!-- 3. データ取込 -->
+  <section id="import">
+    <h2>3. ② データの取込</h2>
+    <p>各採用媒体からダウンロードしたCSVデータをスプレッドシートに貼り付けて取り込みます。取り込んだデータは「FACT」シートに蓄積され、集計・分析の元データになります。</p>
+
+    <div class="callout info">
+      <span class="callout-icon">ℹ️</span>
+      <div>同じデータを2回取り込んでも重複しない仕組みになっています。安心して実行してください。</div>
+    </div>
+
+    <h3>貼り付け先シート一覧</h3>
+    <table>
+      <tr><th>媒体</th><th>貼り付け先シート名</th></tr>
+      <tr><td>Indeed（全体）</td><td><code>RAW_Indeed_overall</code></td></tr>
+      <tr><td>Indeed（求人別）</td><td><code>RAW_Indeed_job</code></td></tr>
+      <tr><td>Indeed（エリア別）</td><td><code>RAW_Indeed_area</code></td></tr>
+      <tr><td>RDS</td><td><code>RAW_RDS</code></td></tr>
+      <tr><td>OfferBox</td><td><code>RAW_OfferBox</code></td></tr>
+      <tr><td>Wantedly</td><td><code>RAW_Wantedly</code></td></tr>
+    </table>
+
+    <h3>手順</h3>
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>CSVを開いて全データをコピーする</strong>
+          各媒体の管理画面からCSVをダウンロードし、Excelやメモ帳などで開いて全選択（Ctrl+A）→ コピー（Ctrl+C）します。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>該当のRAWシートに貼り付ける</strong>
+          スプレッドシート下部のシートタブから対応するRAWシートを選択し、A1セルをクリックしてから貼り付け（Ctrl+V）します。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>取込を実行する</strong>
+          メニュー <span class="menu-badge">📊 採用分析</span> →「② 取込：IMPORT_QUEUE → FACT」をクリックします。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div class="step-body">
+          完了メッセージが表示されたら取込完了です。FACTシートにデータが追加されます。
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 4. 集計・ダッシュボード -->
+  <section id="dashboard">
+    <h2>4. ③④ 集計・ダッシュボード生成</h2>
+    <p>取り込んだデータを集計し、会社別・月別のダッシュボードを生成します。</p>
+
+    <div class="flow">
+      <div class="flow-box">FACTデータ</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">③ 集計</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">④ ダッシュボード生成</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">企業別シートにエクスポート</div>
+    </div>
+
+    <h3>手順</h3>
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>集計を実行する</strong>
+          メニュー <span class="menu-badge">📊 採用分析</span> →「③ 集計：REPORT_HELPER 再生成」をクリックします。FACTのデータが集計されます（数秒かかります）。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>ダッシュボード生成を実行する</strong>
+          メニュー <span class="menu-badge">📊 採用分析</span> →「④ ダッシュボード生成」をクリックします。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>会社と対象月を選んで「生成する」をクリックする</strong>
+          ポップアップが開くので、会社名と対象月を選択して「生成する」ボタンを押します。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div class="step-body">
+          完了メッセージが表示されればダッシュボード生成と企業別シートへのエクスポートが完了です。
+        </div>
+      </li>
+    </ol>
+
+    <div class="callout warning">
+      <span class="callout-icon">⚠️</span>
+      <div>
+        ポップアップが表示されない場合は「④' ダッシュボード生成（会社・月｜手動入力）」をご利用ください。同じ処理を入力ダイアログ方式で実行できます。
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 企業別シート -->
+  <section id="company-sheet">
+    <h2>5. ⑤ 企業別シート新規作成</h2>
+    <p>新たにクライアント企業を追加する際に、その企業専用のレポートスプレッドシートを新規作成します。作成されたシートには週次分析の結果・ToDoが自動で書き込まれます。</p>
+
+    <div class="callout info">
+      <span class="callout-icon">ℹ️</span>
+      <div>通常は初期セットアップ時に1度だけ実行するものです。新しいクライアントが増えたときに使います。</div>
+    </div>
+  </section>
+
+  <!-- 6. 週次分析 -->
+  <section id="weekly">
+    <h2>6. ⑦ 週次分析</h2>
+    <p>毎週月曜9時に自動実行されます。手動で実行したい場合は以下の手順で行います。</p>
+
+    <div class="flow">
+      <div class="flow-box">Phase1：変化率分析</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">Phase2：AI改善案生成</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">Phase3：シート出力</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">Slack通知</div>
+    </div>
+
+    <h3>フル実行（通常はこちら）</h3>
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-body">
+          メニュー <span class="menu-badge">📊 採用分析</span> →「⑦ 週次分析（フル実行）」をクリックします。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-body">
+          確認ダイアログで「はい」をクリックします。処理には<strong>数分〜10分程度</strong>かかります。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-body">
+          完了メッセージが出たら、各企業のシートに改善案・ToDoが書き込まれ、Slackにも通知が届きます。
+        </div>
+      </li>
+    </ol>
+
+    <h3>各Phaseの詳細</h3>
+
+    <h4>Phase1：変化率分析</h4>
+    <p>先月比のCTR（クリック率）・CVR（応募率）の変化率と3ヶ月移動平均を計算し、各求人を「改善・悪化・横ばい・データ不足」に分類します。この結果をもとにPhase2のAI分析が動きます。</p>
+
+    <h4>Phase2：AI分析</h4>
+    <p>Phase1の結果をClaude AIに送り、各求人の課題と具体的な改善案を生成します。過去に成功した求人のパターン（SUCCESS_LOG）も参照するため、実績に基づいた提案になります。</p>
+    <div class="callout warning">
+      <span class="callout-icon">⚠️</span>
+      <div>Phase2はClaude APIの料金が発生します。1回あたりの目安は5社・50件程度で100〜150円程度です（求人数が少ない場合は50〜80円程度）。</div>
+    </div>
+
+    <h4>Phase3：シート出力</h4>
+    <p>Phase2のAI分析結果を各企業の納品先スプレッドシートに書き込みます。改善案とともに「対応期限つきのToDo」も自動で生成されます。改善した求人はSUCCESS_LOGに自動記録され、次回以降のAI分析の参考データになります。</p>
+
+    <h4>Slack：週次通知</h4>
+    <p>Phase2の分析結果をまとめてSlackに通知します。各企業のチャンネルに「要対応・改善・その他の件数サマリー＋レポートへのリンク」が届きます。</p>
+
+    <h3>個別実行（一部だけ再実行したい場合）</h3>
+    <p>メニュー <span class="menu-badge">📊 採用分析</span> →「⑦ 個別実行」から各Phaseを単独で実行できます。タイムアウトが発生した場合や特定Phaseだけやり直したい場合に使います。</p>
+
+    <div class="callout warning">
+      <span class="callout-icon">⚠️</span>
+      <div>Phase1だけ再実行すると、Phase2は古い結果を参照したままになります。個別実行は通常の再試行用で、本来はフル実行を使ってください。</div>
+    </div>
+  </section>
+
+  <!-- 7. 月次スライド -->
+  <section id="slides">
+    <h2>7. ⑧ 月次スライド生成</h2>
+    <p>月次のクライアント向けプレゼン資料（Google スライド）とプレゼン原稿（Google ドキュメント）を自動生成します。</p>
+
+    <h3>前提条件</h3>
+    <p>③集計（REPORT_HELPER 再生成）が完了していること。未実施の場合はスライドの内容が空になります。</p>
+
+    <h3>手順</h3>
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-body">
+          メニュー <span class="menu-badge">📊 採用分析</span> →「⑧ 月次スライド生成」をクリックします。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>会社IDと対象月を入力する</strong>
+          ポップアップに会社IDと対象月（例：<code>2026-05</code>）を入力します。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>完了を待つ</strong>
+          AI深層分析 → 設計書生成 → スライド描画の順で処理されます。<strong>3〜10分程度</strong>かかります。
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>生成されたファイルを確認する</strong>
+          初回設定で指定したGoogle DriveフォルダにスライドとプレゼンDoc（原稿）が保存されます。
+        </div>
+      </li>
+    </ol>
+
+    <div class="callout warning">
+      <span class="callout-icon">⚠️</span>
+      <div>
+        スライド生成はClaude APIを使用します。1回あたりの目安は1社で20〜60円程度です。<br>
+        ポップアップが表示されない場合は「⑧' 月次スライド生成（会社・月｜手動入力）」をご利用ください。
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 設定メニュー -->
+  <section id="settings">
+    <h2>8. 設定メニュー</h2>
+    <p>メニュー <span class="menu-badge">📊 採用分析</span> →「設定」のサブメニューには、自動実行の管理とSUCCESS_LOGの初期化機能があります。</p>
+
+    <h3>SUCCESS_LOG シート作成</h3>
+    <p>週次分析のPhase3で「改善・大幅改善」と判定された求人を蓄積していくシートです。このシートが育つほど、Phase2のAI分析が「この会社では過去にこういう求人が成功している」という実績を参照でき、改善案の精度が上がります。</p>
+    <p>通常、週次分析のPhase3を初めて実行した時点でシートは自動作成されます。このボタンは手動で初期化したい場合や、シートが何らかの理由で消えた場合の復旧用です。</p>
+
+    <h3>週次トリガー設定</h3>
+    <p><strong>毎週月曜日 9時</strong>に週次分析フル実行（Phase1→2→3→Slack通知）が自動で動くよう予約します。一度設定すれば、スプレッドシートを開いていなくても自動で実行されます。</p>
+    <div class="callout info">
+      <span class="callout-icon">ℹ️</span>
+      <div>すでに設定済みの状態で再実行すると「削除して再作成しますか？」と確認が出ます。重複して設定しないよう保護されています。</div>
+    </div>
+
+    <h3>デイリートリガー設定</h3>
+    <p><strong>毎日 9時</strong>に、各企業の納品先スプレッドシートにある「ToDo管理」シートを自動チェックします。週次分析のPhase3で作成されたToDoのうち、ステータスが「完了」以外で<strong>対応期限が今日または期限超過</strong>のものがあれば、その企業のSlackチャンネルにアラートを送ります。</p>
+    <p>AIが出した改善案を忘れずに対応するためのリマインダー機能です。</p>
+
+    <h3>トリガー一覧確認</h3>
+    <p>現在設定されている自動実行の一覧をポップアップで表示します。週次・デイリーが正しく設定されているか、重複していないかを確認するときに使います。</p>
+
+    <h3>全トリガー削除</h3>
+    <p>週次・デイリーの自動実行をすべて停止します。「しばらく自動実行を止めたい」「一度リセットしてトリガーを設定し直したい」ときに使います。削除前に確認ダイアログが表示されるので、誤操作で止まることはありません。</p>
+
+    <div class="callout danger">
+      <span class="callout-icon">⚠️</span>
+      <div>「全トリガー削除」を実行すると自動実行が完全に停止します。再開するには「週次トリガー設定」「デイリートリガー設定」を再度実行してください。</div>
+    </div>
+  </section>
+
+  <!-- 9. トラブルシューティング -->
+  <section id="trouble">
+    <h2>9. よくあるエラーと対処</h2>
+
+    <table>
+      <tr><th>エラー・症状</th><th>原因</th><th>対処方法</th></tr>
+      <tr>
+        <td>「Your credit balance is too low」</td>
+        <td>Claude APIのクレジットが不足している</td>
+        <td><code>console.anthropic.com</code> の Billing でクレジットを追加する</td>
+      </tr>
+      <tr>
+        <td>「CLAUDE_API_KEY が未設定」</td>
+        <td>初回設定でAPIキーが登録されていない</td>
+        <td>「<a href="#initial-setup">2. 初回設定</a>」の手順でScriptPropertiesに設定する</td>
+      </tr>
+      <tr>
+        <td>ダッシュボードのポップアップが出ない</td>
+        <td>Microsoft Edgeの追跡防止機能が干渉している</td>
+        <td>Google Chromeに変更する。または「④' ダッシュボード生成（手動入力）」を使う</td>
+      </tr>
+      <tr>
+        <td>Slackに通知が届かない</td>
+        <td>複数の原因が考えられる</td>
+        <td>下記「Slackが届かない場合の確認手順」を参照</td>
+      </tr>
+      <tr>
+        <td>「Phase2の結果がありません」</td>
+        <td>Slack週次通知を単体で実行している</td>
+        <td>先に「⑦ 週次分析（フル実行）」を実行してからSlack通知を送る</td>
+      </tr>
+      <tr>
+        <td>スライドにグラフが表示されない</td>
+        <td>グラフ生成処理で一時的なエラーが発生</td>
+        <td>スライド内に「グラフ生成失敗: 〜」と原因が記載されている。しばらく待ってから再実行する</td>
+      </tr>
+      <tr>
+        <td>週次分析が途中で止まる（タイムアウト）</td>
+        <td>GASの実行時間制限（6分）に達した。企業数が多い場合に起こりやすい</td>
+        <td>「⑦ 個別実行」でPhaseを1つずつ実行する</td>
+      </tr>
+      <tr>
+        <td>企業別シートへのエクスポートが失敗する</td>
+        <td>エクスポート先スプレッドシートの編集権限がない</td>
+        <td>これは想定内の動作です。ダッシュボード自体は正常に生成されています</td>
+      </tr>
+    </table>
+
+    <h3>Slackが届かない場合の確認手順</h3>
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-body">
+          GASエディタのスクリプトプロパティに <code>SLACK_BOT_TOKEN</code>（<code>xoxb-...</code>）が設定されているか確認する
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-body">
+          通知先のSlackチャンネルにBotが招待されているか確認する。チャンネル内で <code>/invite @ボット名</code> を実行して招待する
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-body">
+          COMPANY_MASTERシートで、対象企業の「通知ON/OFF」が <code>ON</code>、「SlackチャンネルID」が入力されているか確認する
+        </div>
+      </li>
+    </ol>
+
+    <hr>
+
+    <div class="callout info">
+      <span class="callout-icon">📞</span>
+      <div>上記で解決しない場合は、GASエディタ左メニューの「実行数」にエラーの詳細が記録されています。そのメッセージをそのままお知らせください。</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
